@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
+
+/* ─── Design System: Ethereal Ledger ─────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	/* Surface */
+	--surface: #f7f9fb;
+	--surface-bright: #f7f9fb;
+	--surface-dim: #d3dbdf;
+	--surface-container-lowest: #ffffff;
+	--surface-container-low: #f1f4f6;
+	--surface-container: #eaeef1;
+	--surface-container-high: #e3e9ec;
+	--surface-container-highest: #dde3e7;
+	--surface-variant: #dde3e7;
+	--surface-tint: #4a4bd7;
+
+	/* Primary */
+	--primary: #4a4bd7;
+	--primary-dim: #3d3dcb;
+	--primary-fixed: #babbff;
+	--primary-fixed-dim: #aaacff;
+	--primary-container: #babbff;
+	--on-primary: #fbf7ff;
+	--on-primary-container: #221eb5;
+	--on-primary-fixed: #0c0090;
+	--on-primary-fixed-variant: #2d2cbd;
+	--inverse-primary: #8083ff;
+
+	/* Secondary */
+	--secondary: #842cd3;
+	--secondary-dim: #7717c6;
+	--secondary-fixed: #f0dbff;
+	--secondary-fixed-dim: #e7c9ff;
+	--secondary-container: #f0dbff;
+	--on-secondary: #fff6ff;
+	--on-secondary-container: #7614c4;
+	--on-secondary-fixed: #5e00a2;
+	--on-secondary-fixed-variant: #8126cf;
+
+	/* Tertiary */
+	--tertiary: #b5146e;
+	--tertiary-dim: #a30061;
+	--tertiary-fixed: #ff9ac2;
+	--tertiary-fixed-dim: #ff82b8;
+	--tertiary-container: #ff9ac2;
+	--on-tertiary: #fff7f7;
+	--on-tertiary-container: #6f0041;
+	--on-tertiary-fixed: #470027;
+	--on-tertiary-fixed-variant: #7f004b;
+
+	/* Surface Text */
+	--on-surface: #2d3337;
+	--on-surface-variant: #596063;
+	--on-background: #2d3337;
+	--background: #f7f9fb;
+
+	/* Outline */
+	--outline: #757c7f;
+	--outline-variant: #acb3b7;
+
+	/* Error */
+	--error: #ac3149;
+	--error-dim: #770326;
+	--error-container: #f76a80;
+	--on-error: #fff7f7;
+	--on-error-container: #68001f;
+
+	/* Inverse */
+	--inverse-surface: #0b0f10;
+	--inverse-on-surface: #9a9d9f;
+
+	/* Radius scale */
+	--radius-sm: 1rem;
+	--radius-md: 2rem;
+	--radius-lg: 3rem;
+	--radius-full: 9999px;
 }
 
+/* ─── Tailwind v4 Theme ───────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	/* Colors */
+	--color-surface: var(--surface);
+	--color-surface-bright: var(--surface-bright);
+	--color-surface-dim: var(--surface-dim);
+	--color-surface-container-lowest: var(--surface-container-lowest);
+	--color-surface-container-low: var(--surface-container-low);
+	--color-surface-container: var(--surface-container);
+	--color-surface-container-high: var(--surface-container-high);
+	--color-surface-container-highest: var(--surface-container-highest);
+	--color-surface-variant: var(--surface-variant);
+	--color-surface-tint: var(--surface-tint);
+
+	--color-primary: var(--primary);
+	--color-primary-dim: var(--primary-dim);
+	--color-primary-fixed: var(--primary-fixed);
+	--color-primary-fixed-dim: var(--primary-fixed-dim);
+	--color-primary-container: var(--primary-container);
+	--color-on-primary: var(--on-primary);
+	--color-on-primary-container: var(--on-primary-container);
+	--color-inverse-primary: var(--inverse-primary);
+
+	--color-secondary: var(--secondary);
+	--color-secondary-dim: var(--secondary-dim);
+	--color-secondary-fixed: var(--secondary-fixed);
+	--color-secondary-fixed-dim: var(--secondary-fixed-dim);
+	--color-secondary-container: var(--secondary-container);
+	--color-on-secondary: var(--on-secondary);
+	--color-on-secondary-container: var(--on-secondary-container);
+
+	--color-tertiary: var(--tertiary);
+	--color-tertiary-dim: var(--tertiary-dim);
+	--color-tertiary-container: var(--tertiary-container);
+	--color-on-tertiary: var(--on-tertiary);
+	--color-on-tertiary-container: var(--on-tertiary-container);
+
+	--color-on-surface: var(--on-surface);
+	--color-on-surface-variant: var(--on-surface-variant);
+	--color-background: var(--background);
+	--color-on-background: var(--on-background);
+
+	--color-outline: var(--outline);
+	--color-outline-variant: var(--outline-variant);
+
+	--color-error: var(--error);
+	--color-error-container: var(--error-container);
+	--color-on-error: var(--on-error);
+	--color-on-error-container: var(--on-error-container);
+
+	--color-inverse-surface: var(--inverse-surface);
+	--color-inverse-on-surface: var(--inverse-on-surface);
+
+	/* Typography */
+	--font-sans: "Manrope", sans-serif;
+	--font-headline: "Manrope", sans-serif;
+	--font-body: "Manrope", sans-serif;
+	--font-label: "Manrope", sans-serif;
+
+	/* Border radius */
+	--radius: var(--radius-sm);
+	--radius-lg: var(--radius-md);
+	--radius-xl: var(--radius-lg);
+	--radius-full: var(--radius-full);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Global Resets ─────────────────────────────────────────────*/
+* {
+	box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	font-family: "Manrope", sans-serif;
+	background-color: var(--surface);
+	color: var(--on-surface);
+}
+
+/* ─── Material Symbols ──────────────────────────────────────────*/
+.material-symbols-outlined {
+	font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ─── Glass Design Tokens ───────────────────────────────────────*/
+.glass-card {
+	background: rgba(255, 255, 255, 0.25);
+	backdrop-filter: blur(40px);
+	-webkit-backdrop-filter: blur(40px);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	box-shadow: 0 40px 100px rgba(74, 75, 215, 0.05);
+}
+
+.glass-button {
+	background: rgba(74, 75, 215, 0.15);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+	transition: background 0.2s ease, border 0.2s ease, transform 0.2s ease;
+}
+
+.glass-button:hover {
+	background: rgba(74, 75, 215, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	transform: scale(1.02);
+}
+
+.glass-button:active {
+	transform: scale(0.98);
+}
+
+.glass-social {
+	background: rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.glass-social:hover {
+	background: rgba(255, 255, 255, 0.4);
+	transform: scale(1.05);
+}
+
+.glass-input {
+	background: rgba(255, 255, 255, 0.3);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	transition: ring 0.2s ease, background 0.2s ease;
+}
+
+/* Fine-grain noise texture for glass containers */
+.fine-grain {
+	position: relative;
+}
+
+.fine-grain::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	opacity: 0.03;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+	background-size: 128px 128px;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+/* Iridescent spheres */
+.iridescent-sphere {
+	background: radial-gradient(circle at 30% 30%, #fff 0%, #babbff 40%, #4a4bd7 100%);
+	filter: blur(4px);
+}
+
+.iridescent-sphere-secondary {
+	background: radial-gradient(circle at 30% 30%, #fff 0%, #f0dbff 40%, #842cd3 100%);
+	filter: blur(4px);
 }
