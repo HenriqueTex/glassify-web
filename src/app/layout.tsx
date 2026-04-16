@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { AxiosProvider } from "@/providers/axios-provider";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -28,7 +29,9 @@ export default function RootLayout({
 				/>
 			</head>
 			<body className="bg-surface text-on-surface min-h-full">
-				{children}
+				<AxiosProvider>
+					{children}
+				</AxiosProvider>
 			</body>
 		</html>
 	);

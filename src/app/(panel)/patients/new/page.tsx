@@ -9,7 +9,7 @@ export default function NewPatientPage() {
 	const router = useRouter();
 
 	async function onSubmit(data: PatientFormData) {
-		createPatient(data);
+		await createPatient(data as any);
 		router.push("/patients");
 	}
 

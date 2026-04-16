@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -8,6 +9,8 @@ import Link from "next/link";
 import { GlassCard } from "@/components/ui/glass-card";
 import { GlassButton } from "@/components/ui/glass-button";
 import { GlassInput } from "@/components/ui/glass-input";
+import axiosInstance from "@/lib/axios";
+import { setToken } from "@/lib/api-client";
 
 
 /* ─── Validation Schema ──────────────────────────────────────── */
@@ -25,7 +28,9 @@ type LoginValues = z.infer<typeof loginSchema>;
 
 /* ─── Component ──────────────────────────────────────────────── */
 export function LoginForm() {
+	const router = useRouter();
 	const [showPassword, setShowPassword] = useState(false);
+	const [loginError, setLoginError] = useState<string | null>(null);
 
 	const {
 		register,
@@ -36,9 +41,16 @@ export function LoginForm() {
 	});
 
 	async function onSubmit(values: LoginValues) {
-		// TODO: integrate with your auth provider
-		console.log("Login:", values);
-		await new Promise((r) => setTimeout(r, 800)); // simulate request
+		setLoginError(null);
+		try {
+			const { data } = await axiosInstance.post<{ token: string }>("/auth/login", values);
+			setToken(data.token);
+			router.push("/dashboard");
+		} catch (err: any) {
+			const message =
+				err?.response?.data?.message ?? "Credenciais inválidas.";
+			setLoginError(message);
+		}
 	}
 
 	return (
@@ -106,6 +118,11 @@ export function LoginForm() {
 						{...register("password")}
 					/>
 				</div>
+
+				{/* Error message */}
+				{loginError && (
+					<p className="text-sm text-error font-semibold text-center">{loginError}</p>
+				)}
 
 				{/* Submit */}
 				<GlassButton

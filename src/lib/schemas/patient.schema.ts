@@ -8,13 +8,13 @@ export const patientSchema = z.object({
 	dateOfBirth: z.string().min(1, "Data de nascimento obrigatória"),
 	gender: z.enum(["male", "female", "other"], { message: "Selecione o gênero" }),
 	avatarUrl: z.string().url().optional().or(z.literal("")),
-	status: z.enum(["active", "inactive"]).default("active"),
+	status: z.enum(["active", "inactive"]),
 
 	// Contato
 	phone: z.string().min(10, "Telefone inválido"),
 	phoneAlt: z.string().optional(),
 	email: z.string().email("E-mail inválido").optional().or(z.literal("")),
-	preferredContact: z.enum(["phone", "whatsapp", "email"]).default("whatsapp"),
+	preferredContact: z.enum(["phone", "whatsapp", "email"]),
 
 	// Endereço
 	zipCode: z.string().min(8, "CEP inválido"),

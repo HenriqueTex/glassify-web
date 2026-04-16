@@ -233,7 +233,7 @@ export function DataTable<TData, TValue>({
 			</div>
 
 			{/* ── Table ───────────────────────────────────────────── */}
-			<div className="glass-card fine-grain rounded-xl overflow-hidden">
+			<div className="glass-card fine-grain rounded-lg overflow-hidden">
 				<Table>
 					<TableHeader>
 						{table.getHeaderGroups().map((headerGroup) => (

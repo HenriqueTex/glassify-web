@@ -10,7 +10,7 @@ export default function PanelLayout({
 	return (
 		<div className="min-h-screen relative flex flex-col">
 			<DashboardBackground />
-			<TopNav />
+			{/* <TopNav /> */}
 			<div className="grow flex flex-row items-start p-6 md:p-12 gap-4">
 				<div className="shrink-0 sticky top-24">
 					<SideNav />

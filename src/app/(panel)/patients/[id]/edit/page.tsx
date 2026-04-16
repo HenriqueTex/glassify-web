@@ -1,22 +1,30 @@
-"use client";
-
-import { useRouter, useParams } from "next/navigation";
 import { notFound } from "next/navigation";
-import { PatientForm } from "@/components/patients/patient-form";
-import { getPatientById, updatePatient } from "@/lib/data/patients";
-import type { PatientFormData } from "@/lib/schemas/patient.schema";
+import { serverGet } from "@/lib/api-server";
+import { EditPatientForm } from "./edit-form";
+import type { Patient } from "@/lib/types/patient";
 
-export default function EditPatientPage() {
-	const router = useRouter();
-	const { id } = useParams<{ id: string }>();
-	const patient = getPatientById(id);
+export default async function EditPatientPage({
+	params,
+}: {
+	params: Promise<{ id: string }>;
+}) {
+	const { id } = await params;
+
+	let patient: Patient | null = null;
+	try {
+		const raw = await serverGet<Record<string, unknown>>(`/patients/${id}`);
+		patient = {
+			...(raw as unknown as Patient),
+			id: String(raw.id),
+			registrationDate: (raw.createdAt as string)?.split("T")[0] ?? "",
+			allergies: (raw.allergies as string[]) ?? [],
+			conditions: (raw.conditions as string[]) ?? [],
+		};
+	} catch {
+		notFound();
+	}
 
 	if (!patient) notFound();
 
-	async function onSubmit(data: PatientFormData) {
-		updatePatient(id, data);
-		router.push(`/patients/${id}`);
-	}
-
-	return <PatientForm mode="edit" defaultValues={patient} onSubmit={onSubmit} />;
+	return <EditPatientForm id={id} patient={patient} />;
 }

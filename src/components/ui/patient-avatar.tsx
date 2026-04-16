@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 interface PatientAvatarProps {
 	name: string;
 	src?: string;
-	size?: "sm" | "md";
+	size?: "sm" | "md" | "lg";
 	className?: string;
 }
 
@@ -24,7 +24,10 @@ export function PatientAvatar({
 		.join("")
 		.toUpperCase();
 
-	const sizeClass = size === "sm" ? "w-8 h-8 text-xs" : "w-10 h-10 text-sm";
+	const sizeClass =
+		size === "sm" ? "w-8 h-8 text-xs"
+		: size === "lg" ? "w-16 h-16 text-xl"
+		: "w-10 h-10 text-sm";
 
 	if (src) {
 		return (
